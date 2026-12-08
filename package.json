@@ -1,7 +1,7 @@
 {
   "name": "bigview",
   "displayName": "BigView",
-  "description": "View, search, filter and tail huge files, and copy selected lines with their file line numbers.",
+  "description": "View, search, filter and tail huge files, and copy selected lines with their file line numbers via a command.",
   "version": "0.1.2",
   "publisher": "fogio",
   "license": "MIT",
@@ -47,15 +47,10 @@
     "configuration": {
       "title": "BigView",
       "properties": {
-        "bigview.copyWithLineNumbers": {
-          "type": "boolean",
-          "default": true,
-          "description": "When copying selected lines from the main list, prefix each line with its file line number. When disabled, copying uses the default behavior."
-        },
         "bigview.lineNumberSeparator": {
           "type": "string",
           "default": ":",
-          "description": "String placed between the line number and the line text when copying with line numbers (e.g. \":\", \" | \", \"\\t\")."
+          "description": "String placed between the line number and the line text by the \"Copy with Line Numbers\" command (e.g. \":\", \" | \", \"\\t\")."
         }
       }
     },
@@ -128,6 +123,11 @@
         "command": "bigview.changeFormat",
         "title": "Change Format...",
         "category": "BigView"
+      },
+      {
+        "command": "bigview.copyWithLineNumbers",
+        "title": "Copy with Line Numbers",
+        "category": "BigView"
       }
     ],
     "keybindings": [
@@ -163,6 +163,12 @@
         "key": "shift+f3",
         "mac": "shift+cmd+g",
         "when": "activeCustomEditorId == 'bigview.viewer'"
+      },
+      {
+        "command": "bigview.copyWithLineNumbers",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "activeCustomEditorId == 'bigview.viewer'"
       }
     ],
     "menus": {
@@ -197,6 +203,10 @@
         },
         {
           "command": "bigview.changeFormat",
+          "when": "activeCustomEditorId == 'bigview.viewer'"
+        },
+        {
+          "command": "bigview.copyWithLineNumbers",
           "when": "activeCustomEditorId == 'bigview.viewer'"
         }
       ],

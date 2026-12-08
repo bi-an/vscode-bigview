@@ -2,15 +2,10 @@
 
 ## 0.1.2
 
-### Changed
-
-- Add a new feature: Copy with Line Numbers.
-
 ### Features
 
-- Copy with Line Numbers — copied content includes line numbers prefixed to each line.
-- Setting `bigview.copyWithLineNumbers` (default on) to enable or disable prefixing copied lines with their file line numbers.
-- Setting `bigview.lineNumberSeparator` (default `":"`) to customize the string between the line number and the line text when copying.
+- **Copy with Line Numbers** command — copies the selected lines in the main list with their file line numbers prefixed. Plain `Ctrl+C` / `Cmd+C` is left untouched and still copies exactly the selected text. Bound to `Ctrl+Shift+C` / `Cmd+Shift+C` while the BigView editor is focused.
+- Setting `bigview.lineNumberSeparator` (default `":"`) to customize the string between the line number and the line text used by that command.
 
 ## 0.1.1
 

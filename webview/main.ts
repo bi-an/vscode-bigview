@@ -78,7 +78,6 @@ const pendingResultBlocks = new Map<number, number>();
 let reqSeq = 0;
 let lineCount = 0;
 let fileSize = 0;
-let copyWithLineNumbers = true;
 let lineNumberSeparator = ':';
 let indexInfo: IndexMessage | undefined;
 let viewportTimer = 0;
@@ -693,7 +692,6 @@ window.addEventListener('message', (event: MessageEvent<HostToWebview>) => {
       renderFileInfo();
       break;
     case 'settings':
-      copyWithLineNumbers = msg.copyWithLineNumbers;
       lineNumberSeparator = msg.lineNumberSeparator ?? ':';
       break;
     case 'index': {
@@ -841,6 +839,9 @@ window.addEventListener('message', (event: MessageEvent<HostToWebview>) => {
         case 'toggleInvert':
           requestFilter((pendingFilter ?? viewMode) === 'nonMatches' ? 'matches' : 'nonMatches');
           break;
+        case 'copyWithLineNumbers':
+          void copySelectionWithLineNumbers();
+          break;
       }
       break;
     case 'setQuery':
@@ -854,13 +855,13 @@ window.addEventListener('message', (event: MessageEvent<HostToWebview>) => {
 });
 
 /**
- * Copy with line numbers: when a selection in the main list is copied (Ctrl/Cmd+C or the context
- * menu), prefix every selected row with its 1-based file line number. Only rendered rows can be
- * selected, so this covers the lines the user actually sees and selects. Copies elsewhere (search
- * bar, results list, details panel) fall through to the default behavior.
+ * "Copy with Line Numbers" command: prefix every selected row in the main list with its 1-based
+ * file line number and write the result to the clipboard. Ctrl/Cmd+C is left untouched so plain
+ * copy still yields exactly the selected text. Only rendered rows can be selected, so this covers
+ * the lines the user actually sees and selects; if the selection is not in the main list the
+ * command does nothing.
  */
-document.addEventListener('copy', (e) => {
-  if (!copyWithLineNumbers) return; // feature disabled: use the default copy behavior
+async function copySelectionWithLineNumbers(): Promise<void> {
   const sel = window.getSelection();
   if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
   const rows = list
@@ -874,9 +875,8 @@ document.addEventListener('copy', (e) => {
     const text = lineCache.get(r.index)?.text ?? r.el.textContent ?? '';
     return `${number}${lineNumberSeparator}${text}`;
   });
-  e.clipboardData?.setData('text/plain', lines.join('\n'));
-  e.preventDefault();
-});
+  await navigator.clipboard.writeText(lines.join('\n'));
+}
 
 post({ type: 'ready' });
 if (saved.query && !isEmptyQuery(saved.query)) startSearch(saved.query, false);

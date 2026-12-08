@@ -48,7 +48,7 @@ Table view with a header row and resizable columns; matches are highlighted insi
 - **Whole-file search** — plain text, match case, whole word or regular expression, with streaming results, progress and a results panel
 - **Filter** — show only the matching lines, or invert to hide them; switching is instant
 - **Export** — write the filtered lines to a new file
-- **Copy with line numbers** — copying a selection in the main list prefixes each line with its file line number; can be turned off in settings
+- **Copy with line numbers** — a command that copies the selected lines in the main list with their file line numbers prefixed; plain `Ctrl+C` / `Cmd+C` still copies exactly the selected text
 - **Log files** — lines colored by level, timestamps recognized, time range filter
 - **JSON Lines** — syntax highlighting in the colors your theme uses for JSON, a details panel with fields and pretty-printed JSON, field filters like `level=error`
 - **CSV / TSV** — delimiter detection, header row, table view with resizable columns
@@ -99,30 +99,14 @@ Click a field in the details panel to filter by its value.
 
 ## Copy with Line Numbers
 
-When you select lines in the main list and copy them (`Ctrl+C` / `Cmd+C`, or the right-click **Copy**), every copied line is prefixed with its file line number, for example:
+Plain copy (`Ctrl+C` / `Cmd+C`) always copies exactly the text you selected. To copy the selected lines **with their file line numbers prefixed**, run the **BigView: Copy with Line Numbers** command instead — from the Command Palette, or with `Ctrl+Shift+C` / `Cmd+Shift+C` while the BigView editor is focused. The result looks like:
 
 ```
-128. ERROR failed to connect
-129. WARN retrying in 5s
+128:ERROR failed to connect
+129:WARN retrying in 5s
 ```
 
-Whole lines are copied even when the selection only covers part of them, and in a filtered view each line keeps its real file line number. Copies made elsewhere (the search bar, the results panel, the details panel) are not affected.
-
-### Enabling / disabling
-
-The feature is **on by default**. To turn it off (and fall back to the plain copy):
-
-1. Open **Settings** — `Ctrl+,` / `Cmd+,`, or **File → Preferences → Settings**.
-2. Search for **`BigView: Copy With Line Numbers`**.
-3. Clear the checkbox to disable it, or tick it to enable it again.
-
-Or set it directly in `settings.json`:
-
-```jsonc
-{
-  "bigview.copyWithLineNumbers": false
-}
-```
+In a filtered view each line keeps its real file line number. The command only acts on a selection in the main list; it does nothing for selections elsewhere (the search bar, the results panel, the details panel).
 
 ### Custom separator
 
@@ -148,6 +132,7 @@ The change takes effect immediately — no reload needed. It can also be scoped 
 | BigView: Invert Filter (Show Only Non-Matching Lines) | Hide the matching lines |
 | BigView: Export Filtered Lines | Save the filtered lines to a new file |
 | BigView: Change Format... | Choose Log, JSON Lines, CSV, TSV or plain text |
+| BigView: Copy with Line Numbers | Copy the selected lines with their file line numbers prefixed |
 
 ## Keyboard Shortcuts
 
@@ -156,6 +141,7 @@ The change takes effect immediately — no reload needed. It can also be scoped 
 | Find | `Ctrl+F` | `Cmd+F` |
 | Next / previous match | `F3` / `Shift+F3` | `Cmd+G` / `Shift+Cmd+G` |
 | Go to Line | `Ctrl+G` | `Ctrl+G` |
+| Copy with line numbers | `Ctrl+Shift+C` | `Cmd+Shift+C` |
 | Match case / whole word / regex | `Alt+C` / `Alt+W` / `Alt+R` | `Alt+C` / `Alt+W` / `Alt+R` |
 | Close search | `Escape` | `Escape` |
 

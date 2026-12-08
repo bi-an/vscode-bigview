@@ -38,12 +38,18 @@ export type HitTarget =
   /** The first hit on/after (direction 1) or before (direction -1) a line (wraps around). */
   | { fromLine: number; direction: 1 | -1 };
 
-export type WebviewCommand = 'find' | 'findNext' | 'findPrevious' | 'toggleFilter' | 'toggleInvert';
+export type WebviewCommand =
+  | 'find'
+  | 'findNext'
+  | 'findPrevious'
+  | 'toggleFilter'
+  | 'toggleInvert'
+  | 'copyWithLineNumbers';
 
 export type HostToWebview =
   | { type: 'init'; fileName: string; fileSize: number }
   /** User settings; (re)sent on ready and whenever the relevant configuration changes. */
-  | { type: 'settings'; copyWithLineNumbers: boolean; lineNumberSeparator: string }
+  | { type: 'settings'; lineNumberSeparator: string }
   | {
       type: 'index';
       /** Lines available for reading right now (grows while indexing). */

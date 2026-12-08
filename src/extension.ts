@@ -43,6 +43,7 @@ export function activate(context: vscode.ExtensionContext): BigViewApi {
     vscode.commands.registerCommand('bigview.toggleInvert', () => provider.active?.runCommand('toggleInvert')),
     vscode.commands.registerCommand('bigview.exportFiltered', (target?: unknown) => exportFiltered(provider, workers, target)),
     vscode.commands.registerCommand('bigview.changeFormat', (choice?: unknown) => changeFormat(provider, choice)),
+    vscode.commands.registerCommand('bigview.copyWithLineNumbers', () => provider.active?.runCommand('copyWithLineNumbers')),
     statusBar,
     provider,
     { dispose: () => workers.dispose() },
