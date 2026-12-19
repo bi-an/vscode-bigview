@@ -106,7 +106,7 @@ Plain copy (`Ctrl+C` / `Cmd+C`) always copies exactly the text you selected. To 
 129:WARN retrying in 5s
 ```
 
-In a filtered view each line keeps its real file line number. The command only acts on a selection in the main list; it does nothing for selections elsewhere (the search bar, the results panel, the details panel).
+In a filtered view each line keeps its real file line number. The same command works on a selection in the search results panel: each copied excerpt is prefixed with that hit's file line number (a leading `…` stays when the excerpt does not start at the beginning of the line). A selection in the search bar or the details panel does nothing.
 
 ### Custom separator
 
@@ -132,7 +132,7 @@ The change takes effect immediately — no reload needed. It can also be scoped 
 | BigView: Invert Filter (Show Only Non-Matching Lines) | Hide the matching lines |
 | BigView: Export Filtered Lines | Save the filtered lines to a new file |
 | BigView: Change Format... | Choose Log, JSON Lines, CSV, TSV or plain text |
-| BigView: Copy with Line Numbers | Copy the selected lines with their file line numbers prefixed |
+| BigView: Copy with Line Numbers | Copy the selected lines — main list or search results — with their file line numbers prefixed |
 
 ## Keyboard Shortcuts
 

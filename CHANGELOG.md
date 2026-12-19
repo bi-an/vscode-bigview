@@ -4,7 +4,7 @@
 
 ### Features
 
-- **Copy with Line Numbers** command — copies the selected lines in the main list with their file line numbers prefixed. Plain `Ctrl+C` / `Cmd+C` is left untouched and still copies exactly the selected text. Bound to `Ctrl+Shift+C` / `Cmd+Shift+C` while the BigView editor is focused.
+- **Copy with Line Numbers** command — copies the selected lines in the main list or the search results panel with their file line numbers prefixed. Plain `Ctrl+C` / `Cmd+C` is left untouched and still copies exactly the selected text. Bound to `Ctrl+Shift+C` / `Cmd+Shift+C` while the BigView editor is focused.
 - Setting `bigview.lineNumberSeparator` (default `":"`) to customize the string between the line number and the line text used by that command.
 
 ## 0.1.1

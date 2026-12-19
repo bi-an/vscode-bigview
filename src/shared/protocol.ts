@@ -23,7 +23,7 @@ export type SearchStatus = 'idle' | 'running' | 'done' | 'error';
 export type FilterMode = 'all' | 'matches' | 'nonMatches';
 
 export interface SearchResultItem {
-  /** 0-based line number. */
+  /** 0-based file line number (not the row index in the results list). */
   line: number;
   /** Excerpt of the line around the first match. */
   text: string;

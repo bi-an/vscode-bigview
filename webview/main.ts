@@ -855,27 +855,42 @@ window.addEventListener('message', (event: MessageEvent<HostToWebview>) => {
 });
 
 /**
- * "Copy with Line Numbers" command: prefix every selected row in the main list with its 1-based
- * file line number and write the result to the clipboard. Ctrl/Cmd+C is left untouched so plain
- * copy still yields exactly the selected text. Only rendered rows can be selected, so this covers
- * the lines the user actually sees and selects; if the selection is not in the main list the
- * command does nothing.
+ * "Copy with Line Numbers" command: prefix every selected row with its 1-based file line number
+ * and write the result to the clipboard. Applies to the main list and to the search results
+ * panel. Ctrl/Cmd+C is left untouched so plain copy still yields exactly the selected text.
+ * Only rendered rows can be selected, so this covers the lines the user actually sees and
+ * selects; a selection in the search bar or the details panel does nothing.
  */
 async function copySelectionWithLineNumbers(): Promise<void> {
+  const rows = selectedTextRows(list);
+  const lines =
+    rows.length > 0
+      ? rows.map((r) => {
+          const line = fileLineOfRow(r.index);
+          const number = (line === undefined ? r.index : line) + 1;
+          const text = lineCache.get(r.index)?.text ?? r.el.textContent ?? '';
+          return `${number}${lineNumberSeparator}${text}`;
+        })
+      : selectedTextRows(results).flatMap((r) => {
+          const item = resultCache.get(r.index);
+          // `item.line` is the 0-based file line, the same number shown in the results gutter.
+          // Never fall back to the row index in the results list.
+          if (!item) return [];
+          const text = `${item.cutStart ? '…' : ''}${item.text}`;
+          return [`${item.line + 1}${lineNumberSeparator}${text}`];
+        });
+  if (lines.length === 0) return;
+  await navigator.clipboard.writeText(lines.join('\n'));
+}
+
+/** Rendered text rows of `vl` that intersect the current selection, in row order. */
+function selectedTextRows(vl: VirtualList): Array<{ index: number; el: HTMLElement }> {
   const sel = window.getSelection();
-  if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
-  const rows = list
+  if (!sel || sel.isCollapsed || sel.rangeCount === 0) return [];
+  return vl
     .textRows()
     .filter((r) => sel.containsNode(r.el, true))
     .sort((a, b) => a.index - b.index);
-  if (rows.length === 0) return; // the selection is not in the main list
-  const lines = rows.map((r) => {
-    const line = fileLineOfRow(r.index);
-    const number = (line === undefined ? r.index : line) + 1;
-    const text = lineCache.get(r.index)?.text ?? r.el.textContent ?? '';
-    return `${number}${lineNumberSeparator}${text}`;
-  });
-  await navigator.clipboard.writeText(lines.join('\n'));
 }
 
 post({ type: 'ready' });
